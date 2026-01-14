@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 - AutoVideo AI</title>
+    <style>
+        /* 飞书风格样式 */
+        :root {
+            --color-primary: #3370FF;
+            --color-primary-hover: #2B5CE8;
+            --color-text-primary: #1D2129;
+            --color-text-secondary: #4E5969;
+            --color-text-tertiary: #86909C;
+            --color-bg-white: #FFFFFF;
+            --color-bg-gray: #F7F8FA;
+            --color-border: #E5E6EB;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+            --radius-md: 8px;
+            --radius-lg: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--color-bg-gray);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            background: var(--color-bg-white);
+            border-bottom: 1px solid var(--color-border);
+            padding: 16px 24px;
+        }
+
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .navbar-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--color-primary);
+            text-decoration: none;
+        }
+
+        .navbar-logo-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: var(--radius-md);
+        }
+
+        /* 主容器 */
+        .main-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 24px;
+        }
+
+        /* 登录卡片 */
+        .login-card {
+            background: var(--color-bg-white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            width: 100%;
+            max-width: 400px;
+            padding: 40px;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .login-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: 8px;
+        }
+
+        .login-header p {
+            color: var(--color-text-secondary);
+            font-size: 14px;
+        }
+
+        /* 表单 */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--color-text-primary);
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-input:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(51, 112, 255, 0.1);
+        }
+
+        .form-input::placeholder {
+            color: var(--color-text-tertiary);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .checkbox-group label {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            cursor: pointer;
+        }
+
+        /* 按钮 */
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-primary:hover {
+            background: var(--color-primary-hover);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .divider {
+            text-align: center;
+            margin: 24px 0;
+            position: relative;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: calc(50% - 60px);
+            height: 1px;
+            background: var(--color-border);
+        }
+
+        .divider::before {
+            left: 0;
+        }
+
+        .divider::after {
+            right: 0;
+        }
+
+        .divider span {
+            background: var(--color-bg-white);
+            padding: 0 12px;
+            color: var(--color-text-tertiary);
+            font-size: 14px;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--color-primary);
+            border: 1px solid var(--color-border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--color-primary);
+            background: var(--color-bg-gray);
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 14px;
+            color: var(--color-text-secondary);
+        }
+
+        .register-link a {
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* 占位提示 */
+        .placeholder-notice {
+            background: var(--color-bg-gray);
+            border: 1px dashed var(--color-border);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            margin-top: 24px;
+            font-size: 12px;
+            color: var(--color-text-tertiary);
+            text-align: center;
+        }
+
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            padding: 24px;
+            color: var(--color-text-tertiary);
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-logo">
+                <img src="logo.png" alt="AutoVideo AI Logo" class="navbar-logo-icon">
+                AutoVideo AI
+            </a>
+        </div>
+    </nav>
+
+    <!-- 主容器 -->
+    <div class="main-container">
+        <div class="login-card">
+            <div class="login-header">
+                <h1>登录 AutoVideo AI</h1>
+                <p>继续你的 AI 漫剧创作之旅</p>
+            </div>
+
+            <!-- 测试账号提示 -->
+            <div style="background: #E8FFEF; border: 1px solid #00CA6E; border-radius: 8px; padding: 12px; margin-bottom: 20px;">
+                <div style="font-size: 14px; color: #00CA6E; font-weight: 600; margin-bottom: 8px;">🧪 测试账号</div>
+                <div style="font-size: 12px; color: #4E5969;">
+                    邮箱：<span style="font-family: monospace; background: white; padding: 2px 6px; border-radius: 4px;">test@autovideo.ai</span><br>
+                    密码：<span style="font-family: monospace; background: white; padding: 2px 6px; border-radius: 4px;">test123456</span>
+                </div>
+                <button type="button" onclick="fillTestAccount()" style="margin-top: 12px; padding: 6px 16px; background: #00CA6E; color: white; border: none; border-radius: 6px; font-size: 14px; cursor: pointer; font-weight: 600;">
+                    一键填入测试账号
+                </button>
+            </div>
+
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label class="form-label" for="email">邮箱地址</label>
+                    <input type="email" id="email" class="form-input" placeholder="your@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">密码</label>
+                    <input type="password" id="password" class="form-input" placeholder="请输入密码" required>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="remember">
+                    <label for="remember">记住我</label>
+                </div>
+
+                <button type="submit" class="btn btn-primary">登录</button>
+            </form>
+
+            <div class="divider">
+                <span>或</span>
+            </div>
+
+            <!-- 第三方登录预留接口 -->
+            <div id="social-login">
+                <!-- TODO: 后续添加微信、QQ等第三方登录 -->
+            </div>
+
+            <a href="#recharge" class="btn btn-secondary" style="margin-top: 16px;">充值中心</a>
+
+            <div class="register-link">
+                还没有账号？<a href="#register">立即注册</a>
+            </div>
+
+            <!-- 占位提示：登录接口 -->
+            <div class="placeholder-notice">
+                🔌 登录功能接口预留<br>
+                后续将接入：邮箱登录、手机号登录、第三方登录
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <p>© 2025 AutoVideo AI. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // 一键填入测试账号
+        function fillTestAccount() {
+            document.getElementById('email').value = 'test@autovideo.ai';
+            document.getElementById('password').value = 'test123456';
+        }
+
+        // 测试账号配置
+        const TEST_ACCOUNTS = {
+            'test@autovideo.ai': 'test123456',
+            'admin@autovideo.ai': 'admin123456'
+        };
+
+        function handleLogin(event) {
+            event.preventDefault();
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            // 检查是否是测试账号
+            if (TEST_ACCOUNTS[email] && TEST_ACCOUNTS[email] === password) {
+                // 测试账号登录成功，保存登录状态
+                localStorage.setItem('user_email', email);
+                localStorage.setItem('is_test_account', 'true');
+                localStorage.setItem('login_time', new Date().toISOString());
+
+                // 显示成功提示
+                alert('✅ 登录成功！\n\n欢迎使用 AutoVideo AI 测试账号\n即将跳转到应用...');
+
+                // 延迟跳转到Streamlit应用
+                setTimeout(() => {
+                    window.location.href = 'http://localhost:8501';
+                }, 1000);
+            } else {
+                // 非测试账号或密码错误
+                alert('❌ 登录失败\n\n请使用测试账号：\n邮箱：test@autovideo.ai\n密码：test123456\n\n或等待后续正式账号系统开发完成');
+            }
+        }
+
+        // 充值中心点击事件（预留）
+        document.querySelectorAll('a[href="#recharge"]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                alert('💰 充值中心接口预留\n\n后续将添加：\n- 套餐选择\n- 支付集成\n- 余额查询\n- 充值记录');
+            });
+        });
+
+        // 注册链接点击事件（预留）
+        document.querySelectorAll('a[href="#register"]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                alert('📝 注册功能接口预留\n\n后续将添加：\n- 邮箱注册\n- 手机号注册\n- 验证码验证');
+            });
+        });
+    </script>
+</body>
+</html>
